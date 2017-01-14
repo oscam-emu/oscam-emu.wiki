@@ -5,7 +5,7 @@ Currently only the following crypto systems are available:
  - Nagra 2
  - Irdeto 2
  - Biss (Mode 1) [Note: only 1 key possible for a sid/pid combination, use the oscam constcw reader if you need more]
- - PowerVU (via Stream Relay)
+ - PowerVU
  - Drecrypt2
  - Tandberg
 
