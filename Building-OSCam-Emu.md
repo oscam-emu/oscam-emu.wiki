@@ -1,5 +1,3 @@
-## Building OSCam-Emu
-
 1. Get the lastest oscam sources from SVN:
     `svn checkout http://www.streamboard.tv/svn/oscam/trunk oscam-svn`
 
