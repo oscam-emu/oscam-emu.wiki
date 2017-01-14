@@ -1,6 +1,6 @@
 Currently only the following crypto systems are available:
  - Biss (Mode 1)  
-[Note: only 1 key possible per sid/pid combination. Use the oscam constcw reader if you need more]
+[Note: only 1 key possible per sid/pid combination. Use the oscam constcw reader for more]
  - Cryptoworks
  - Drecrypt2
  - Irdeto 2
