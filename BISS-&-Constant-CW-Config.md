@@ -6,7 +6,7 @@ where
 
 	sid       (2 bytes) :  the service id of the channel
 	ecm pid   (2 bytes) :  the ecm pid of the channel
-	key number (string) :  specifies whether the CW is even (00) or odd (01) - for BISS both CWs are the same
+	key number (string) :  '00' for even or '01' for odd CW - for BISS both CWs are the same
 	
 Example:
 
