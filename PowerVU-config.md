@@ -4,28 +4,29 @@ Syntax for ECM Keys in SoftCam.Key:
 
 Where:  
 
-	groupid   (2 bytes) :  any 4 hex digits of your choice. Groups must be unique.
-	                       (leading zeros are optional)
-	srvid     (2 bytes) :  Service ID of channel in hex with leading zeros to make 4 hex digits
-	key number (string) :  '00' for even or '01' for odd CW
-	key       (7 bytes) :  ecm key
+	groupid   (2 bytes) :  Any 4 hex digits of your choice. Groups must be unique.
+	                       Leading zeros are optional.
+	srvid     (2 bytes) :  Service ID of channel in hex with leading zeros
+	                       to make 4 hex digits.
+	key number (string) :  '00' for even or '01' for odd CW.
+	key       (7 bytes) :  ECM key.
 
 Example:  
 
-	groupid    =  1
-	sid        =  25CA
-	key number =  00 and 01
-	key        = 11223344556677 and 8899AABBCCDDEE
+	groupid    :  1
+	sid        :  25CA
+	key number :  00 and 01
+	key        : 11223344556677 and 8899AABBCCDDEE
 	
 	P 0125CA 00 11223344556677
 	P 000125CA 01 8899AABBCCDDEE
 
 Example  
 
-	groupid    =  2
-	sid        =  0034
-	key number =  00 and 01
-	key        =  00112233445566 and FF22334455AADD
+	groupid    :  2
+	sid        :  0034
+	key number :  00 and 01
+	key        :  00112233445566 and FF22334455AADD
 	
 	P 00020034 00 00112233445566
 	P 0020034 01 FF22334455AADD
