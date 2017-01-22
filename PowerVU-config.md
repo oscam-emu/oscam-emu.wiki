@@ -16,7 +16,7 @@ Example:
 	groupid    :  1
 	sid        :  25CA
 	key number :  00 and 01
-	key        : 11223344556677 and 8899AABBCCDDEE
+	key        :  11223344556677 and 8899AABBCCDDEE
 	
 	P 0125CA 00 11223344556677
 	P 000125CA 01 8899AABBCCDDEE
