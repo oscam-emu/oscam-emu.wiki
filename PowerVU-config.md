@@ -37,7 +37,7 @@ For channels with the same srvid the correct key will be detected automatically,
 	P 00040234 01 22334455667788
 	P 013E0234 01 33445566778899
 	
-WARNING: duplicate <groupid><srvid> are not allowed anymore - only the last instance will be used!
+WARNING: duplicate <groupid> <srvid> are not allowed anymore - only the last instance will be used!
 
 Syntax for AU keys:
 
