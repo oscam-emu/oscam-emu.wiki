@@ -13,7 +13,7 @@ Example:
 	sid: 2222
 	ecm pid: 1111
 	key number: 00
-	key: 0102030405060708
+	key: 1122334455667788
 
 	F 22221111 00 1122334455667788
 	
@@ -30,4 +30,4 @@ When using another client like _cccam_, the ecm pid seen by OSEmu will always be
 
 In this case the above example key line needs to be changed to:
 
-	F 22221FFF 00 0102030405060708
+	F 22221FFF 00 1122334455667788
