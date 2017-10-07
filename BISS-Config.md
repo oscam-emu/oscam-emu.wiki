@@ -2,9 +2,9 @@
 
 As of October 2017 the BISS code has been greatly improved.
 
-The old code distinguished channels only by using the service id (sid) and the ecm pid (which for 99.99% of the channels is the same). As a result there were too many key collisions in the SoftCam.Key file.
+The old code distinguished channels only by using the service id (sid) and any one of the ecm pid (which for 99.99% of the channels is the same) or the channel's video and audio pids. As a result there were too many key collisions in the SoftCam.Key file.
 
-The revised code creates a crc32 hash whichd is designed to be UNIQUE for each channel. The hash is made not only from the channel's pids (sid, vpid, pmtpid, etc), but also from the _enigma namespace_ (orbital position, frequency, polarization). Using this method we get a unique identifier for each channel, which makes OSCam-Emu ideal for descrabbling not only a huge amount of regular channels, but occasional transmitions (feeds) as well.
+The revised code creates a crc32 hash which is designed to be UNIQUE for each channel. The hash is made not only from the channel's pids (sid, vpid, pmtpid, etc), but also from the _enigma namespace_ (orbital position, frequency, polarization). Using this method we get a unique identifier for each channel, which makes OSCam-Emu ideal for descrambling not only a huge amount of regular channels, but occasional transmitions (feeds) as well.
 
 The formal methods of channel identification remain in the new code as well for backwards compatibility and for those users that have a small number of keys in their SoftCam.Key and don't experience collisions. This way no editing is needed for the SoftCam.Key to work with the revised BISS code.
 
@@ -21,7 +21,7 @@ The emulator now supports 4 different key formats in SoftCam.Key. The search for
 where  
 
 	crc32 hash (4 bytes) :  the crc32 hash (unique id) of the channel (created automatically by the emulator)
-	key        (8 bytes) :  the key (Control Word - CW) with or without the checksum bytes set
+	key        (8 bytes) :  the key (Control Word - CW) with or without valid checksum bytes set
 	
 Example:
 
@@ -154,6 +154,4 @@ When using another client like _cccam_, the ecm pid seen by the Emulator will al
 	cccam <-> oscam <-> Emu
 	cccam <-> Emu
 
-In this case the above example key line needs to be changed to:
-
-	F 22221FFF 00 1122334455667788
+Thus, for those rare cases where the channel's ecm pid is 'faulty' (other than 1FFF), the second priority search (method 2 above) will not work. Use one of the other matching patterns instead, fro example matching by sid alone (method 4).
