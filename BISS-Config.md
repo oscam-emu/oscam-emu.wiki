@@ -154,4 +154,4 @@ When using another client like _cccam_, the ecm pid seen by the Emulator will al
 	cccam <-> oscam <-> Emu
 	cccam <-> Emu
 
-Thus, for those rare cases where the channel's ecm pid is 'faulty' (other than 1FFF), the second priority search (method 2 above) will not work. Use one of the other matching patterns instead, fro example matching by sid alone (method 4).
+Thus, for those rare cases where the channel's ecm pid is 'faulty' (other than 1FFF), the second priority search (method 2 above) will not work. Use one of the other matching patterns instead, for example matching by sid alone (method 4).
