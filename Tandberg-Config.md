@@ -13,14 +13,14 @@ Example:
 	T 1234 01 1122334455667788
 
 
-### Syntax for AU keys:
+### Syntax for EMM (MK) keys:
 
-There are two AU sets of 64 keys each. To distinguish each set a different identifier is used.
+There are two MK (Master Key) sets of 64 keys each. To distinguish each set a different identifier is used.
 
-	T <key index (hex)> MK <key>
+	T <key index> MK <key>
 or  
 
-	T <key index (hex)> MK01 <key>
+	T <key index> MK01 <key>
 
 where:  
 
@@ -45,4 +45,22 @@ Example for MK01 set:
 	.
 	.
 	T 7F MK01 1122334455667788
+
+
+### Syntax for AES Keys:  
+
+	T <key index> AES <key>
+	
+	key index  (1 byte) :  2 hex characters
+	identifier (string) :  AES 
+	key      (16 bytes) :  32 hex characters
+
+Example:  
+
+	T 00 AES 11223344556677881122334455667788
+	T 01 AES 11223344556677881122334455667788
+	.
+	.
+	.
+	T 1F AES 11223344556677881122334455667788
 
