@@ -3,7 +3,7 @@
 	T <entitlement> 01 <key>
 	
 	entitlement (4 bytes) :  8 hex characters - leading zeros can be omitted
-	key         (8 bytes) :  16 hex characters
+	key         (8 bytes) :  key in hex format (16 hex characters)
 
 Example:  
 
@@ -24,9 +24,9 @@ or
 
 where:  
 
-	key index  (1 byte) :  64 hex numbers from 40 to 7F - all must be present
+	key index  (1 byte) :  64 keys with indexes from 40 to 7F - all must be present
 	identifier (string) :  MK for key set 00 (old) or MK01 for 01 key set (new)
-	key       (8 bytes) :  16 hex characters
+	key       (8 bytes) :  key in hex format (16 hex characters)
 
 Example for MK set:  
 
@@ -50,10 +50,12 @@ Example for MK01 set:
 ### Syntax for AES Keys:  
 
 	T <key index> AES <key>
-	
-	key index  (1 byte) :  2 hex characters
+
+where:
+
+	key index  (1 byte) :  32 keys with indexes from 00 to 1F in hex
 	identifier (string) :  AES 
-	key      (16 bytes) :  32 hex characters
+	key     (16 bytes ) :  key in hex format (32 hex characters)
 
 Example:  
 
