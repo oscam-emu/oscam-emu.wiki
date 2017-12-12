@@ -1,6 +1,6 @@
 ## October 2017 update (revised)
 
-As of October 2017 the BISS code has been greatly improved.
+Support for BISS channels in the Emu has been greatly improved.
 
 The old code distinguished channels only by using the service id (sid) and any one of the ecm pid (which for 99.99% of the channels is the same) or the channel's video and audio pids. As a result there were too many key clashes in the SoftCam.Key file. These formal (legacy) methods of channel identification remain in the new code as well for backwards compatibility and for those users that have a small number of keys in their SoftCam.Key and don't experience collisions. This way no editing is needed for the SoftCam.Key to work with the revised BISS code.
 
@@ -9,13 +9,21 @@ The **namespace hash**, which is calculated by the _enigma2 namespace_ (orbital 
 There's also a **universal hash**, which is calculated using every pid of the channel (service id, pmt, video and audio pids). This universal hash, while not being unique as the namespace hash, is available on every box (enigma and non-enigma) and is a better alternative than oscam's constant cw protocol, since it takes audio pids into account, as well.  
 Using hashes to match keys, we get a distinct (unique in the case of namespace hash) identifier for each channel, which makes OSCam-Emu ideal for descrambling not only a huge amount of regular channels, but also for occasional transmitions (feeds).
 
+## December 2017 update 
+
+Support for date-coded BISS keys
+
+Date-coded keys is a advanced feature that allows users to set an **expiration date** for their BISS keys.  
+This is extremely useful for feed hunters that want their keys to last for a specific period of time (while the feed is active). It helps avoiding key collisions and prevents serving bad keys since expired keys are no longer used by the Emu.  
+Date-coded keys can be enabled from the Emu's settings in the webif and are disabled by default. They can be used in the _namespace hash_, _universal hash_ and _"All Feeds"_ search methods, the three most suitable methods for feed keys. See _Note 2_ for more information on how to add date-coded keys in your SoftCam.Key file.
+
 ***
 
 ## Syntax for keys in SoftCam.Key
 
 The emulator now supports 6 different key formats in SoftCam.Key. The search for a matching key is done from the highest priority (tightest test) to the lowest priority (loosest test).
 
-### 1 - Match key by namespace hash (highest priority) (new method - enigma2 only)
+### 1 - Match key by namespace hash (highest priority) (enigma2 only)
 
 	F <namespace hash> 00 <key>
 	
@@ -31,7 +39,7 @@ Example:
 
 	F CE466C4E 00 1122334455667788
 
-### 2 - Match key by universal hash (new method)
+### 2 - Match key by universal hash
 
 	F <universal hash> 00 <key>
 	
@@ -47,8 +55,27 @@ Example:
 
 	F A41FC067 00 1122334455667788
 
+### 3 - Match key by tsid and onid combination (new method - December 2017)
 
-### 3 - Match key by faulty ecm pid
+This is a special key searching method that is very useful when there are many channels in a transponder using the same BISS key. With this method, a single key line in the SoftCam.Key file can serve all channels in that specific transponder mux.
+
+	F <tsid><onid> 00 <key>
+
+where  
+
+	tsid (2 bytes) :  the transport stream id of the channel/transponder
+	onid (2 bytes) :  the original network id of the channel/transponder
+	key  (8 bytes) :  the key (Control Word - CW) with or without the checksum bytes set
+	
+Example:
+
+	tsid    :  0123
+	onid    :  0987
+	key     :  1122334455667788
+
+	F 01230987 00 1122334455667788
+
+### 4 - Match key by faulty ecm pid
 
 	F <sid><ecm pid> 00 <key>
 
@@ -66,7 +93,7 @@ Example:
 
 	F 0002FEFE 00 1122334455667788
 
-### 4 - Match key by audio pid, or video pid, or pmt pid
+### 5 - Match key by audio pid, or video pid, or pmt pid
 
 	F <sid><pid> 00 <key>
 
@@ -84,7 +111,7 @@ Example:
 
 	F 00011020 00 1122334455667788
 	
-### 5 - Match key by service id alone
+### 6 - Match key by service id alone
 
 	F <sid>1FFF 00 <key>
 
@@ -101,7 +128,7 @@ Example:
 
 	F 01001FFF 00 1122334455667788
 	
-### 6 - Default "All Feeds" key (lowest priority)
+### 7 - Default "All Feeds" key (lowest priority)
 
 If no matching key is found for a channel, the default key is used (if present). This is useful for events with many feeds that all use the same key. In this case, instead of having one key entry for each feed, you can use the default "All Feeds" key.
 
@@ -121,9 +148,12 @@ Example:
 ***
 
 ### Note 1:
-In the old BISS code, both "00" and "01" key types were used. The updated code only uses keys of type "00", as it was absolutely no point in having the same key twice. **Support for "01" keys will be dropped at some point in the future**, allowing users migrate their keys into the "00" format.
+In the old BISS code, both "00" and "01" key types were used. The updated code automatically converts these keys to the new "00000000" never expiring (see _Note 2_), _evergreen_ key (no action is required from the user). This is done in the Emu internally and no change is written to the SoftCam.Key file.
 
 ### Note 2:
+Date-coded keys allow Emu to evaluate the expiration date of a key. This feature can be enabled from the webif, in the Emu reader's settings. To set an _expiration date_ for a BISS key, the unused "00" field in each key line is utilized. This field now represents the expiration date of the key. The date is entered in a YYMMDDhh (year, month, day, hour) format. For example, setting an expiration date of "17122510" means the key will expire December 25, 2017 at 10:00 a.m. Keys with an expiration date of "00000000" will never expire and are valid forever. Same is true for the legacy "00" and "01" keys (see Note 1). When the date-coded keys are enabled, a key's expiration date is evaluated before it is loaded from the SoftCam.Key and before it is served to an ecm request. When date-coded keys are disabled, all keys, whatever their expiration date is set to, are used for serving ecm requests.
+
+### Note 3:
 OSCam-Emu informs the user about all possible key formats for a given channel.  
 Lines 1-2 correspond to the namespace hash. An example key (with orbital position, frequency and service id information) is printed to copy and paste in your SoftCam.Key file.  
 Lines 3-4 correspond to the universal hash. An example key (with audio/video pid count, pmt pid and service id information) is printed to copy and paste in your SoftCam.Key file.  
@@ -143,7 +173,10 @@ Line 10 correspond to the default _"All Feeds"_ key.
 	(emu) Key not found: F A11FEED5 00
 	(emu) ECM failed: Key not found
 
-### Note 3:
+### Note 4:
+For namespace hash, when frequency information is available, the emulator also calculates hashes that correspond to small frequency shifts (+/- 1MHz and +/-2MHz) to allow universality of the namespace hashes among users with different setups (e.g network ecms). These hashes are not shown, but if such a key is found, the user will be informed.
+
+### Note 5:
 Under certain circumstances the enigma2 namespace misses the frequency and contains only the position information. If so, the tsid (transport stream id) and the onid (original network id) are used together with service id and the stripped namespace to calculate the namespace hash. This way, the namespace hash remains unique for every channel. The printed example key contains the tsid and onid (among with orbital position and service id information) instead of the frequency. 
 
 	(emu) Key not found: F 2FC52124 00
@@ -159,14 +192,13 @@ Under certain circumstances the enigma2 namespace misses the frequency and conta
 	(emu) Key not found: F A11FEED5 00
 	(emu) ECM failed: Key not found
 
+### Note 6:
+The tsid, onid combination (method 3) is available only when these two identifiers are deemed valid by enigma2, in other words, when the namespace is stripped off frequency (see note 4).  
 
-### Note 4:
-For namespace hash, when frequency information is available, the emulator also calculates hashes that correspond to small frequency shifts (+/- 1MHz and +/-2MHz) to allow universality of the namespace hashes among users with different setups (e.g network ecms). These hashes are not shown, but if such a key is found, the user will be informed.
+### Note 7:
+On platforms other than enigma2, the namespace variable might not be available (zeroed or filled with garbage). In this case, the emulator skips the namespace hash key matching method and tries to find keys based on the universal hash or the other legacy methods (methods 2-7).
 
-### Note 5:
-On platforms other than enigma2, the namespace variable might not be available (zeroed or filled with garbage). In this case, the emulator skips the namespace hash key matching method and tries to find keys based on the universal hash or the other legacy methods (methods 2-6).
-
-### Note 6:  
+### Note 8:  
 The correct ecm pid for a channel is only available when using _oscam dvbapi_ and local ecm requests. For example:
 
 	OSCam (dvbapi) <-> Emu
@@ -175,10 +207,10 @@ When using another client like _cccam_, the ecm pid seen by the emulator will al
 
 	cccam <-> OSCam <-> Emu
 
-Thus, for those rare cases where the channel's ecm pid is 'faulty' (other than 1FFF), the third priority search (method 3 above) will not work. Use one of the other matching patterns instead, for example matching by sid alone (method 5).
+Thus, for those rare cases where the channel's ecm pid is 'faulty' (other than 1FFF), the third priority search (method 4 above) will not work. Use one of the other matching patterns instead, for example matching by sid alone (method 6).
 
 On network ecm requests (between 2 boxes connected via network protocols like cs357x or cs378x) the ecm pid will always  be '0', even if dvbapi is used. For example:
 
 	OSCam (box1) <-> (network connection through cs378x) <-> OSCam (box2) <-> Emu
 
-For this case, both the 'faulty ecm pid' and the 'All Feeds' matching patterns (methods 3 and 6) won't be available.
+For this case, both the 'faulty ecm pid' and the 'All Feeds' matching patterns (methods 4 and 7) won't be available.
