@@ -1,0 +1,5 @@
+* [Basic configuration](https://github.com/oscam-emu/oscam-emu/wiki/Basic-config)
+* [Biss & ConstCW configuration](https://github.com/oscam-emu/oscam-emu/wiki/BISS-&-Constant-CW-config)
+* [Drecrypt configuration](https://github.com/oscam-emu/oscam-emu/wiki/Drecrypt-config)
+* [PowerVU configuration](https://github.com/oscam-emu/oscam-emu/wiki/PowerVU-config)
+* [Tandberg configuration](https://github.com/oscam-emu/oscam-emu/wiki/Tandberg-config)
