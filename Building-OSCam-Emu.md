@@ -1,4 +1,4 @@
-### Building from OSCam-Emu patched sources
+### Building directly from OSCam-Emu patched sources
 
 1. Get the latest OSCam-Emu sources from GitHub:
     `git clone https://github.com/oscam-emu/oscam-emu.git oscam-patched`  
@@ -19,7 +19,7 @@ Note: This does not apply for Mac OSX and Android. SoftCam.Key cannot be integra
 
 ***
 
-### Building from OSCam SVN sources
+### Building from OSCam SVN sources using patch file
 
 1. Get the latest OSCam sources from Streamboard:
     `svn checkout http://www.streamboard.tv/svn/oscam/trunk oscam-svn`
