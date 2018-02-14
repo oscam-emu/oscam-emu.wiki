@@ -18,5 +18,5 @@ Developers who want to contribute to the OSCam-Emu project might find these inst
 
 ### How to sync OSCam-Emu with new OSCam SVN revisions
 
-`git checkout oscam-patched`  
+`git checkout master`  
 `git merge oscam-svn`
