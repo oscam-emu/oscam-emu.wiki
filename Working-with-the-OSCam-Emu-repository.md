@@ -12,6 +12,7 @@ Developers who want to contribute to the OSCam-Emu project might find these inst
 
 ### How to get new updates from the OSCam SVN repository:
 
+`git checkout oscam-svn`  
 `git svn rebase`
 
 
