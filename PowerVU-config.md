@@ -1,4 +1,17 @@
-Syntax for ECM Keys in SoftCam.Key:
+###  November 2018 update - Attention!
+
+From Emu version r775 and on, in order PowerVu to work properly, you need to tell OSCam to skip the checksum test for CWs.  
+This can be done by one of the following three ways:
+
+1. Delete you current Emu reader and let OSCam-Emu create a new one for you, with all necessary settings.
+2. Add the `0E00:000000` string in the _**Skip CWs checksum test only for**_ option under the general reader settings.
+3. Add the `disablecrccws_only_for = 0E00:000000` directive in the _**oscam.server**_ file under the Emu reader section.
+
+IMPORTANT: You have to do this change for every Emu reader you have configured for PowerVu.
+
+***
+
+### Syntax for ECM Keys in SoftCam.Key
 	
 	P <groupid><srvid> <key number> <key>
 
@@ -21,7 +34,7 @@ Example:
 	P 0125CA 00 11223344556677
 	P 000125CA 01 8899AABBCCDDEE
 
-Example  
+Example:  
 
 	groupid    :  2
 	sid        :  0034
@@ -33,13 +46,17 @@ Example
 
 For channels with the same srvid the correct key will be detected automatically, but each key needs a unique groupid.  
 
+Example:
+
 	P 009E0234 01 11223344556677
 	P 00040234 01 22334455667788
 	P 013E0234 01 33445566778899
 	
-WARNING: duplicate keys are not allowed anymore - only the last instance will be used!
+IMPORTANT: Duplicate keys are not allowed anymore - only the last instance will be used!
 
-Syntax for AU keys:
+***
+
+### Syntax for AU keys in SoftCam.Key
 
 	P <groupid> <UA> <key>
 
@@ -52,59 +69,52 @@ Example:
 
 Multiple UA keys are allowed for each group and each UA will update ALL ecm keys in the group.
 
-NOTE: in order to work, the ecm keys must be "seeded" in the file for each SID you want to update since the UA has no information about sids. So to add a key that is unknown, enter a dummy key to get updated, for example:
+NOTE: In order to work, the ecm keys must be "seeded" in the file for each SID you want to update, since the UA has no information about SIDs. So to add a key that is unknown, enter a dummy key to get updated, for example:
 
 	P 00010004 00 00000000000000000
 	P 00010004 01 00000000000000000
 
-Also note: Duplicate powervu keys are no longer allowed (unnecessary since duplicate SIDs should now have a unique group ID.) So, if there are any duplicates, only the last key in the file will be used. This also means that as new keys are found and appended to the file, they will automatically replace earlier keys.
+NOTE: Duplicate PowerVu keys are no longer allowed (unnecessary since duplicate SIDs should now have a unique group ID.) So, if there are any duplicates, only the last key in the file will be used. This also means that as new keys are found and appended to the file, they will automatically replace earlier keys.
 
 ***
 
-On compatible Dreambox STBs:
+### Configuring DVB-Api (on compatible devices)
 
-1) Disable the Stream Relay (on by default):
+Some receivers support PowerVu through direct DVB-Api decryption. If your device supports it, configure OSCam-Emu as follows:
 
-	Webif -> Config -> Stream Relay -> Mode
-		0 - disabled
-		
-		or in oscam.conf:	
-			
+1) Disable Stream Relay (on by default) through the WebIf:
+
+		WebIf -> Config -> Stream Relay -> Mode
+		0 - disabled (use direct DVB-Api decryption)
+
+	or by editing the _oscam.conf_ file:
+
 		[streamrelay]
 		stream_relay_enabled = 0
 		
-2) Select the correct DVB-Api extended CW API:
+2) Select the correct extended CW API:
 
-	Webif -> Config -> DVB-Api -> API for extended CWs
+		Webif -> Config -> DVB-Api -> API for extended CWs
 		1 - OE 2.2
 		2 - OE 2.0
 			
-	or in oscam.conf:
+	or by editing the _oscam.conf_ file:
 		
 		[dvbapi]
-		extended_cw_api = 2
+		extended_cw_api = 1
 
 
-On other devices the Stream Relay must be used:
+***
 
-IMPORTANT:
+### Configuring Stream Relay
 
-	The stream relay needs a fast CPU. Not every STB is fast enough.
-	If you cannot fix stuttering with the following guide, likely your CPU is 
-	too slow.
+Some older receivers support PowerVu only through Stream Relay (internal streaming). This setup needs a fast CPU though and not every STB is fast enough. If you cannot fix stuttering with the following guide, likely your CPU is too slow.
 
-	For best performance, the "Include ECM in http streams" setting must be enabled.
-	If your image supports it (openpli, openatv), you can find it here:
-	OpenWebif -> Settings -> Customize
+For best performance, the "Include ECM in http streams" setting must be enabled. If your image supports it (openpli, openatv), you can find it in OpenWebif -> Settings -> Customize.
 	
-	If the setting is not available, you may need to adjust the "ECM fix delay"
-	setting in oscam webif (Config -> Stream Relay).
-	Increase/Lower it until there is no stuttering.
+If the setting is not available, you may need to adjust the "ECM fix delay" setting in OSCam webIf (Config -> Stream Relay). Increase/Lower it until there is no stuttering.
 
-	When using VU+ devices, make sure to use the latest drivers (June 2015), if 
-	you encounter any problems.
-
-Channel Config:
+Stream Relay needs an modified channel list. Edit your channel list as following:
 
 1. Go to the OpenWebif and click on the "Stream" button for the channel you want to add.
 2. Download and save the .m3u file.
