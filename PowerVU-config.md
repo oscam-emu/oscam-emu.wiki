@@ -1,4 +1,4 @@
-###  November 2018 update - Attention!
+##  November 2018 update - Attention!
 
 From Emu version r775 and on, in order PowerVu to work properly, you need to tell OSCam to skip the checksum test for CWs.  
 This can be done by one of the following three ways:
@@ -11,7 +11,7 @@ IMPORTANT: You have to do this change for every Emu reader you have configured f
 
 ***
 
-### Syntax for ECM Keys in SoftCam.Key
+## Syntax for ECM Keys in SoftCam.Key
 	
 	P <groupid><srvid> <key number> <key>
 
@@ -56,7 +56,7 @@ IMPORTANT: Duplicate keys are not allowed anymore - only the last instance will 
 
 ***
 
-### Syntax for AU keys in SoftCam.Key
+## Syntax for AU keys in SoftCam.Key
 
 	P <groupid> <UA> <key>
 
@@ -78,7 +78,7 @@ NOTE: Duplicate PowerVu keys are no longer allowed (unnecessary since duplicate 
 
 ***
 
-### Configuring DVB-Api (on compatible devices)
+## Configuring DVB-Api (on compatible devices)
 
 Some receivers support PowerVu through direct DVB-Api decryption. If your device supports it, configure OSCam-Emu as follows:
 
@@ -106,7 +106,7 @@ Some receivers support PowerVu through direct DVB-Api decryption. If your device
 
 ***
 
-### Configuring Stream Relay
+## Configuring Stream Relay
 
 Some older receivers support PowerVu only through Stream Relay (internal streaming). This setup needs a fast CPU though and not every STB is fast enough. If you cannot fix stuttering with the following guide, likely your CPU is too slow.
 
