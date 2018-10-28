@@ -57,7 +57,7 @@ Example:
 
 ### 3 - Match key by tsid and onid combination (new method - December 2017)
 
-This is a special key searching method that is very useful when there are many channels in a transponder using the same BISS key. With this method, a single key line in the SoftCam.Key file can serve all channels in that specific transponder mux.
+This is a special key searching method that is very useful when there are many channels in a transponder using the same BISS key. With this method, a single key line in the SoftCam.Key file can serve all channels in that specific transponder mux. Please note though, this method is not available for every transponder. See _note 5_ for more details.
 
 	F <tsid><onid> 00 <key>
 
@@ -151,7 +151,7 @@ Example:
 In the old BISS code, both "00" and "01" key types were used. The updated code automatically converts these keys to the new "00000000" never expiring (see _Note 2_), _evergreen_ key (no action is required from the user). This is done in the Emu internally and no change is written to the SoftCam.Key file.
 
 ### Note 2:
-Date-coded keys allow Emu to evaluate the expiration date of a key. This feature can be enabled from the webif, in the Emu reader's settings. To set an _expiration date_ for a BISS key, the unused "00" field in each key line is utilized. This field now represents the expiration date of the key. The date is entered in a YYMMDDhh (year, month, day, hour) format. For example, setting an expiration date of "17122510" means the key will expire December 25, 2017 at 10:00 a.m. local time. Keys with an expiration date of "00000000" will never expire and are valid forever. Same is true for the legacy "00" and "01" keys (see Note 1). When the date-coded keys are enabled, a key's expiration date is evaluated before it is loaded from the SoftCam.Key and before it is served to an ecm request. When date-coded keys are disabled, all keys, whatever their expiration date is set to, are used for serving ecm requests.  
+Date-coded keys allow Emu to evaluate the expiration date of a key. This feature can be enabled from the webif, in the Emu reader's settings. To set an _expiration date_ for a BISS key, the unused "00" field in each key line is utilized. This field now represents the expiration date of the key. The date is entered in a YYMMDDhh (year, month, day, hour) format. For example, setting an expiration date of "17122510" means the key will expire December 25, 2017 at 10:00 a.m. local time. Keys with an expiration date of "00000000" will never expire and are valid forever. Same is true for the legacy "00" and "01" keys (see _Note 1_). When the date-coded keys are enabled, a key's expiration date is evaluated before it is loaded from the SoftCam.Key and before it is served to an ecm request. When date-coded keys are disabled, all keys, whatever their expiration date is set to, are used for serving ecm requests.  
 
 **IMPORTANT: When using the date-coded keys setting a correct date and time to the receiver is crucial! Users are advised to use ntp based time instead of transponder time in their stbs.**
 
@@ -179,6 +179,9 @@ Line 10 correspond to the default _"All Feeds"_ key.
 For namespace hash, when frequency information is available, the emulator also calculates hashes that correspond to small frequency shifts (+/- 1MHz and +/-2MHz) to allow universality of the namespace hashes among users with different setups (e.g network ecms). These hashes are not shown, but if such a key is found, the user will be informed.
 
 ### Note 5:
+The tsid, onid combination (method 3) is available only when these two identifiers have somewhat _meaningful_ values (should not be both 0 or 1 for example). When the case is such, the tsid and onid combination is deemed valid by enigma2 and the namespace is stripped off (i.e. lacks) the frequency part (see _note 6_).
+
+### Note 6:
 Under certain circumstances the enigma2 namespace misses the frequency and contains only the position information. If so, the tsid (transport stream id) and the onid (original network id) are used together with service id and the stripped namespace to calculate the namespace hash. This way, the namespace hash remains unique for every channel. The printed example key contains the tsid and onid (among with orbital position and service id information) instead of the frequency. 
 
 	(emu) Key not found: F 2FC52124 00
@@ -193,9 +196,6 @@ Under certain circumstances the enigma2 namespace misses the frequency and conta
 	(emu) Key not found: F 00281FFF 00
 	(emu) Key not found: F A11FEED5 00
 	(emu) ECM failed: Key not found
-
-### Note 6:
-The tsid, onid combination (method 3) is available only when these two identifiers are deemed valid by enigma2, in other words, when the namespace is stripped off frequency (see note 4).  
 
 ### Note 7:
 On platforms other than enigma2, the namespace variable might not be available (zeroed or filled with garbage). In this case, the emulator skips the namespace hash key matching method and tries to find keys based on the universal hash or the other legacy methods (methods 2-7).
